@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESCUE TRAINING - INSTRUCTOR ASSESSMENT</title>
+    <style>
+        :root {
+            --primary-color: #D32F2F; /* 救援紅 */
+            --dark-color: #0A192F;    /* 深藍黑 */
+            --bg-color: #F8F9FA;
+            --border-color: #DEE2E6;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 8px solid var(--primary-color);
+        }
+
+        /* 頂部標題與徽章區塊 */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--dark-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .badge-placeholder {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            border-radius: 50px;
+            border: 3px double white;
+            box-shadow: 0 0 0 3px var(--primary-color);
+        }
+
+        .title-text h1 {
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: 1px;
+            color: var(--dark-color);
+            font-weight: 800;
+        }
+
+        .title-text p {
+            margin: 2px 0 0 0;
+            font-size: 14px;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        /* 右上角學生人數 */
+        .info-meta {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .meta-box {
+            background: #EEF2F6;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .meta-box span {
+            color: var(--primary-color);
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        /* 控制列：教官選單與日期 */
+        .control-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+            background: var(--dark-color);
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: white;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group label {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .control-group select, .control-group input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* 考核數據表格 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        th {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 12px;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #F8F9FA;
+        }
+
+        .col-num { width: 8%; font-weight: bold; color: #666; }
+        .col-name { width: 22%; font-weight: bold; font-size: 16px; }
+        .col-score { width: 25%; }
+        .col-comment { width: 45%; }
+
+        input.score-input {
+            width: 80px;
+            padding: 6px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        input.comment-input {
+            width: 90%;
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* 提交按鈕 */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background-color: #B71C1C;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 頂部標題區 -->
+    <div class="header-section">
+        <div class="logo-area">
+            <div class="badge-placeholder">✚</div>
+            <div class="title-text">
+                <h1>RESCUE TRAINING</h1>
+                <p>— INSTRUCTOR ASSESSMENT —</p>
+            </div>
+        </div>
+        <div class="info-meta">
+            <div class="meta-box">總學生人數<span>35</span></div>
+        </div>
+    </div>
+
+    <!-- 教官與日期篩選列 -->
+    <div class="control-row">
+        <div class="control-group">
+            <label for="instructorSelect">👤 教官姓名：</label>
+            <select id="instructorSelect">
+                <!-- 選項文字與 Value 完全對應您的 Google Sheet 分頁標籤 -->
+                <option value="翁小">翁小</option>
+                <option value="哲銘">哲銘</option>
+                <option value="豐崑">豐崑</option>
+                <option value="育賞">育賞</option>
+                <option value="程勝">程勝</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="dateInput">📅 評分日期：</label>
+            <input type="date" id="dateInput">
+        </div>
+    </div>
+
+    <!-- 評分表格 -->
+    <table>
+        <thead>
+            <tr>
+                <th class="col-num">#</th>
+                <th class="col-name">姓名</th>
+                <th class="col-score">成績 (10)</th>
+                <th class="col-comment">評語</th>
+            </tr>
+        </thead>
+        <tbody id="studentTableBody">
+            <!-- 由下方 JavaScript 動態產生 35 位學員列 -->
+        </tbody>
+    </table>
+
+    <!-- 提交按鈕 -->
+    <button class="submit-btn" onclick="submitAssessment()">確認提交至 Google Sheet</button>
+</div>
+
+<script>
+    // 辨識出的 35 位完整學員名單
+    const studentNames = [
+        "沈晉嘉", "林嵐昇", "邱立旻", "蔡承育", "李金道", 
+        "何亞駿", "陳耀鈞", "陳亮瑜", "高寶琳", "李健賓", 
+        "林敬庭", "陳致誠", "鄭光庭", "林冠廷", "蔡濟行", 
+        "梁錦鴻", "張力元", "張喆菡", "鍾明哲", "康景程", 
+        "胡倍誠", "劉羽宸", "王崇瑋", "周政霖", "王新仁", 
+        "謝季儒", "楊美玲", "黃建融", "洪子恩", "黎益勳", 
+        "曾記評", "朱耀政", "陳秉軒", "謝益正", "劉芝廷"
+    ];
+
+    // 初始化頁面
+    window.onload = function() {
+        // 1. 自動帶入行動裝置或系統當天的今天日期
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('dateInput').value = today;
+
+        // 2. 渲染 35 位學員名單到表格中
+        const tbody = document.getElementById('studentTableBody');
+        studentNames.forEach((name, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="col-num">${index + 1}</td>
+                <td class="col-name" data-name="${name}">${name}</td>
+                <td class="col-score"><input type="number" class="score-input" min="0" max="10" placeholder="0-10"></td>
+                <td class="col-comment"><input type="text" class="comment-input" placeholder="請輸入評語..."></td>
+            `;
+            tbody.appendChild(row);
+        });
+    };
+
+    // 提交按鈕點擊事件
+    function submitAssessment() {
+        alert("HTML 介面就緒！接下來需要設定後台 Google Apps Script (GAS) 連結。請點選下一步獲取試算表串接碼。");
+    }
+</script>
+
+</body>
+</html>
