@@ -288,7 +288,77 @@
 
     // 提交按鈕點擊事件
     function submitAssessment() {
-        alert("HTML 介面就緒！接下來需要設定後台 Google Apps Script (GAS) 連結。請點選下一步獲取試算表串接碼。");
+        // ⚠️ 請在下方雙引號內，貼上您剛剛在步驟三複製的 Google 網頁應用程式網址
+        const gasUrl = "https://script.google.com/macros/s/AKfycbxrWbs_ojlVz2_19N2KTvyXZsGFXq8hvvHBG2tGViiTFyMWnTcAXNnmD4Uftw7AaLWT/exec";
+
+        if(gasUrl.includes("這裡請替換成")) {
+            alert("請先將 HTML 檔案中的 gasUrl 變數，替換為您在 Google 部署好的 Apps Script 網址喔！");
+            return;
+        }
+
+        const date = document.getElementById('dateInput').value;
+        const instructor = document.getElementById('instructorSelect').value;
+        const rows = document.querySelectorAll('#studentTableBody tr');
+        
+        // 自動打包 35 位同學中有填寫分數的資料
+        const studentsData = [];
+        rows.forEach(row => {
+            const name = row.querySelector('.col-name').getAttribute('data-name');
+            const score = row.querySelector('.score-input').value;
+            const comment = row.querySelector('.comment-input').value;
+            
+            // 只有當該列有輸入成績時才包裝傳送，避免把沒來考試的學生也寫入空白行
+            if(score !== "") {
+                studentsData.push({
+                    name: name,
+                    score: score,
+                    comment: comment
+                });
+            }
+        });
+
+        if(studentsData.length === 0) {
+            alert("操作提示：請至少輸入一位學員的成績再進行提交！");
+            return;
+        }
+
+        const payload = {
+            date: date,
+            instructor: instructor,
+            students: studentsData
+        };
+
+        // 按鈕狀態優化（防止重複點擊）
+        const btn = document.querySelector('.submit-btn');
+        btn.disabled = true;
+        btn.style.backgroundColor = "#777";
+        btn.innerText = "正在傳送數據至 Google 試算表...";
+
+        try {
+            // 使用跨網域 fetch 傳送 POST 請求
+            const response = await fetch(gasUrl, {
+                method: "POST",
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+
+            if (result.result === "success") {
+                alert(`🎉 同步成功！已將 ${studentsData.length} 筆學員成績寫入【${instructor}】教官的分頁。`);
+                // 成功後自動清空輸入框，方便下一次評分
+                document.querySelectorAll('.score-input').forEach(input => input.value = "");
+                document.querySelectorAll('.comment-input').forEach(input => input.value = "");
+            } else {
+                alert("❌ 試算表寫入失敗：" + result.message);
+            }
+        } catch (error) {
+            alert("⚠️ 系統連線錯誤！請確認：\n1. 您的部署網址是否正確\n2. 部署時的權限是否有設定為『所有人(Anyone)』");
+            console.error(error);
+        } finally {
+            // 恢復按鈕狀態
+            btn.disabled = false;
+            btn.style.backgroundColor = "var(--primary-color)";
+            btn.innerText = "確認提交至 Google Sheet";
+        }
     }
 </script>
 
